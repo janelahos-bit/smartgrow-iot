@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGrow IoT · Sistema Inteligente de Cultivo Automatizado</title>
+  <style>
+    :root {
+      --dark-green: #144d2f;
+      --med-green: #2e7d32;
+      --light-green: #e8f5e9;
+      --slate-dark: #212529;
+      --slate-gray: #5a626a;
+      --bg-light: #f8faf9;
+      --white: #ffffff;
+      --border: #d0d7de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--slate-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--dark-green), var(--med-green));
+      color: var(--white);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-primary { background: var(--white); color: var(--dark-green); }
+    .btn-outline { border: 1.5px solid var(--white); color: var(--white); }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    section { margin-bottom: 3rem; }
+    h2 {
+      color: var(--dark-green);
+      font-size: 1.65rem;
+      border-bottom: 2px solid var(--med-green);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      color: var(--med-green);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .metric-box {
+      background: var(--light-green);
+      border-left: 5px solid var(--med-green);
+      padding: 1.1rem;
+      border-radius: 8px;
+    }
+    .metric-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--dark-green);
+    }
+    .metric-box span {
+      font-size: 0.9rem;
+      color: var(--slate-gray);
+    }
+    footer {
+      background: var(--dark-green);
+      color: var(--white);
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.9rem;
+    }
+    footer a { color: #a5d6a7; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">IFSP · Câmpus Catanduva | Pós-Graduação em IoT — Time 10</div>
+    <h1>SmartGrow IoT</h1>
+    <p>Sistema inteligente de monitoramento microclimático, irrigação automática por histerese com proteção fail-safe e predição de estresse hídrico (+2h) via Machine Learning para cultivo protegido de manjericão (<em>Ocimum basilicum</em>).</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://github.com/janelahos-bit" target="_blank" rel="noopener">Repositório no GitHub</a>
+      <a class="btn btn-outline" href="https://wokwi.com/projects/480584167036903425" target="_blank" rel="noopener">Simulação Interativa (Wokwi)</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>O Problema e a Solução</h2>
+      <p>Pequenos produtores e cultivadores urbanos enfrentam desperdício de água e queda de produtividade devido à irrigação manual sem telemetria contínua. O <strong>SmartGrow IoT</strong> combina controle determinístico na borda (ESP32-S3) com segurança criptográfica MQTT/TLS, microsserviços conteinerizados em Docker na Oracle Cloud (OCI) e inteligência preditiva para antecipar o déficit hídrico antes que a planta sofra estresse.</p>
+      <div class="metrics">
+        <div class="metric-box">
+          <strong>R² = 0,9103</strong>
+          <span>Acurácia preditiva (+2h) via Random Forest</span>
+        </div>
+        <div class="metric-box">
+          <strong>R$ 87,10</strong>
+          <span>Custo total de materiais do protótipo</span>
+        </div>
+        <div class="metric-box">
+          <strong>TLS 8883</strong>
+          <span>Comunicação cifrada com CA própria</span>
+        </div>
+        <div class="metric-box">
+          <strong>Fail-Safe</strong>
+          <span>Bloqueio automático contra falha de sensor</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Arquitetura em 3 Camadas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Edge Computing (ESP32-S3)</h3>
+          <p>Aquisição não-bloqueante dos sensores HW-103 (solo), DS18B20 (temperatura) e DHT11 (umidade do ar), exibição em display OLED SSD1306 e controle autônomo da bomba por histerese (3500 / 2700 ADC) com trava de segurança local.</p>
+        </div>
+        <div class="card">
+          <h3>2. Comunicação Segura (MQTT/TLS)</h3>
+          <p>Transmissão de pacotes JSON autenticados na porta 8883 com certificado raiz próprio (SmartGrow Root CA), garantindo integridade e reconexão resiliente sem interromper a operação local.</p>
+        </div>
+        <div class="card">
+          <h3>3. Cloud, Séries Temporais &amp; IA</h3>
+          <p>Contêineres Docker na Oracle Cloud executando Eclipse Mosquitto, Node-RED, banco de séries temporais InfluxDB 2.7, painéis em tempo real no Grafana e predição de umidade (+2h) em Python.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Documentação e Módulos do Projeto</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Firmware Embarcado</h3>
+          <p>Código C++ completo para ESP32-S3 N16R8 disponível em <code>firmware/SmartGrow_com_WiFi_MQTT_TLS.ino</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Orquestração &amp; Inteligência Artificial</h3>
+          <p>Fluxo de ingestão em <code>node-red/flows_smartgrow.json</code> e notebook de treinamento em <code>ia/SmartGrow_Predicao_Umidade.ipynb</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Documentação Técnica &amp; Manual</h3>
+          <p>Guias completos de arquitetura, pinagem, matriz de validação e operação disponíveis na pasta <code>docs/</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Desenvolvido por <strong>Jane de Godoi Lahos</strong> e <strong>Vinícius Baldo Rocha</strong> · Pós-Graduação em IoT — IFSP Câmpus Catanduva (2026)</p>
+  </footer>
+</body>
+</html>
