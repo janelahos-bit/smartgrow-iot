@@ -172,6 +172,6 @@ O **SmartGrow IoT** cumpriu integralmente seu objetivo central e superou o escop
 
 | Versão | Data | Autoria | Descrição da alteração |
 | :--- | :--- | :--- | :--- |
-| **1.0** | Nov/2026 | Jane de Godoi Lahos e Vinícius Baldo Rocha | Consolidação inicial do Relatório Técnico (Etapa 4). |
-| **2.0** | Nov/2026 | Jane de Godoi Lahos e Vinícius Baldo Rocha | Inclusão da arquitetura conteinerizada em Docker, justificativa do InfluxDB 2.7 e detalhamento de hipóteses/testes decisivos na Seção 8. |
+| **1.0** | Set/2026 | Jane de Godoi Lahos e Vinícius Baldo Rocha | Consolidação inicial do Relatório Técnico (Etapa 4). |
+| **2.0** | Out/2026 | Jane de Godoi Lahos e Vinícius Baldo Rocha | Inclusão da arquitetura conteinerizada em Docker, justificativa do InfluxDB 2.7 e detalhamento de hipóteses/testes decisivos na Seção 8. |
 | **3.0** | Nov/2026 | Jane de Godoi Lahos e Vinícius Baldo Rocha | Sincronização com a Documentação Técnica v4.0 (Matriz de validação `CT-01` a `CT-07` e *roadmap* de baixo custo com App Mobile/PWA e irrigação remota). |
