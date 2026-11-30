@@ -1,0 +1,132 @@
+[
+    {
+        "id": "88cffc38cbeeeacb",
+        "type": "mqtt in",
+        "z": "0dbf6a9f7ce38305",
+        "name": "",
+        "topic": "smartgrow/sensores",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9ec976f47a301f30",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "e2c88d73eec36699",
+                "460af3921c9eb346"
+            ]
+        ]
+    },
+    {
+        "id": "e2c88d73eec36699",
+        "type": "debug",
+        "z": "0dbf6a9f7ce38305",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "603f4a45e83baae9",
+        "type": "influxdb out",
+        "z": "0dbf6a9f7ce38305",
+        "influxdb": "2318f31d353fb593",
+        "name": "Gravar dados SmartGrow",
+        "measurement": "sensores",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "SmartGrow",
+        "bucket": "sensores",
+        "x": 210,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "460af3921c9eb346",
+        "type": "function",
+        "z": "0dbf6a9f7ce38305",
+        "name": "Preparar dados para InfluxDB",
+        "func": "const dados = msg.payload;\n\nmsg.payload = {\n    temperatura: dados.temperatura !== null && dados.temperatura !== undefined\n        ? Number(dados.temperatura) : undefined,\n\n    umidade: dados.umidade !== null && dados.umidade !== undefined\n        ? Number(dados.umidade) : undefined,\n\n    umidade_solo_adc: Number(dados.umidade_solo_adc),\n\n    status_solo: typeof dados.status_solo === \"string\" && dados.status_solo.trim() !== \"\"\n        ? dados.status_solo.trim() : undefined,\n\n    bomba_ligada: Boolean(dados.bomba_ligada),\n\n    falha_sensor_solo: Boolean(dados.falha_sensor_solo)\n};\n\n// Remove campos sem leitura válida\nObject.keys(msg.payload).forEach(campo => {\n    if (msg.payload[campo] === undefined ||\n        (typeof msg.payload[campo] === \"number\" &&\n         !Number.isFinite(msg.payload[campo]))) {\n        delete msg.payload[campo];\n    }\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 260,
+        "wires": [
+            [
+                "603f4a45e83baae9"
+            ]
+        ]
+    },
+    {
+        "id": "9ec976f47a301f30",
+        "type": "mqtt-broker",
+        "name": "Mosquitto SmartGrow",
+        "broker": "smartgrow-mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "2318f31d353fb593",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB SmartGrow",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://smartgrow-influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": false
+    },
+    {
+        "id": "43a573b6a04639ac",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0"
+        }
+    }
+]
